@@ -18,6 +18,18 @@ start index.html       # Windows
 (Everything runs locally in the browser — no data leaves your machine. Progress is
 saved in the browser's local storage.)
 
+## Use it as a mobile app
+
+The course is a Progressive Web App (PWA). When hosted over HTTPS (a GitHub
+Actions workflow in `.github/workflows/deploy-pages.yml` deploys it to GitHub
+Pages automatically), you can install it on a phone:
+
+- **iPhone**: open the site in Safari → Share button → **Add to Home Screen**
+- **Android**: open the site in Chrome → menu (⋮) → **Add to Home screen** / **Install app**
+
+Once installed it launches full-screen from its own icon and works fully
+offline — the service worker (`sw.js`) precaches the entire course.
+
 ## The curriculum
 
 | # | Session (~20 min each) | Focus |

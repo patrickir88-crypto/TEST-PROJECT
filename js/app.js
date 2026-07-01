@@ -139,6 +139,7 @@ window.COURSE = { sessions: [] };
 
   /* ---------------- Session + home views ---------------- */
   function show(id) {
+    document.body.classList.remove("nav-open");
     var main = document.getElementById("main");
     main.innerHTML = "";
     window.scrollTo(0, 0);
@@ -222,6 +223,14 @@ window.COURSE = { sessions: [] };
   document.addEventListener("DOMContentLoaded", function () {
     progress = loadProgress();
     COURSE.sessions.sort(function (a, b) { return a.num - b.num; });
+    var toggle = document.getElementById("nav-toggle");
+    var backdrop = document.getElementById("nav-backdrop");
+    if (toggle) toggle.addEventListener("click", function () {
+      document.body.classList.toggle("nav-open");
+    });
+    if (backdrop) backdrop.addEventListener("click", function () {
+      document.body.classList.remove("nav-open");
+    });
     document.getElementById("reset-progress").addEventListener("click", function () {
       if (confirm("Reset all course progress?")) {
         progress = {};

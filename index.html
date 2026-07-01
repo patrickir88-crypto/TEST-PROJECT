@@ -2,11 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Options Derivatives for the Clearing House CRO — Interactive Course</title>
+<meta name="theme-color" content="#0f1420">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Options CRO">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<header id="topbar">
+  <button id="nav-toggle" aria-label="Open navigation">☰</button>
+  <div class="topbar-title">Options for the Clearing House CRO</div>
+</header>
+<div id="nav-backdrop"></div>
 <div id="app">
   <aside id="sidebar">
     <div class="brand">
@@ -34,5 +47,12 @@
 <script src="js/sessions/session6.js"></script>
 <script src="js/sessions/session7.js"></script>
 <script src="js/sessions/session8.js"></script>
+<script>
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+</script>
 </body>
 </html>

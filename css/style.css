@@ -311,9 +311,67 @@ canvas.chart { width: 100%; height: auto; display: block; border-radius: 6px; }
 .session-card .sc-status { position: absolute; top: 14px; right: 14px; font-size: 0.72rem; }
 .session-card .sc-status.done { color: var(--accent-2); font-weight: 700; }
 
+/* ---------------- Mobile: top bar + slide-in drawer ---------------- */
+#topbar {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 52px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  z-index: 40;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  padding-top: env(safe-area-inset-top);
+  box-sizing: content-box;
+}
+#nav-toggle {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1.2rem;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.topbar-title { font-weight: 700; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+#nav-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 45;
+}
+
 @media (max-width: 900px) {
+  #topbar { display: flex; }
   #app { flex-direction: column; }
-  #sidebar { width: 100%; min-width: 0; height: auto; position: static; }
-  #main { padding: 24px 18px 60px; }
+  #sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    z-index: 50;
+    height: 100%;
+    max-width: 85vw;
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
+    padding-top: env(safe-area-inset-top);
+  }
+  body.nav-open #sidebar { transform: translateX(0); }
+  body.nav-open #nav-backdrop { display: block; }
+  #main {
+    padding: 20px 16px 60px;
+    padding-top: calc(72px + env(safe-area-inset-top));
+    max-width: 100%;
+  }
   .session-cards { grid-template-columns: 1fr; }
+  h1 { font-size: 1.35rem; }
+  .controls { gap: 10px 16px; }
+  .control { min-width: 140px; }
+  .readout { min-width: 96px; flex: 1; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.data, .port-legs { display: block; overflow-x: auto; white-space: nowrap; }
+  table.data td, table.data th { white-space: normal; min-width: 110px; }
 }
